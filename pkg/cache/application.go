@@ -442,7 +442,10 @@ func (app *Application) scheduleTasks(taskScheduleCondition func(t *Task) bool) 
 					// something goes wrong when transit task to PENDING state,
 					// this should not happen because we already checked the state
 					// before calling the transition. Nowhere to go, just log the error.
-					log.Log(log.ShimCacheApplication).Warn("init task failed", zap.Error(err))
+					log.Log(log.ShimCacheApplication).Warn("init task failed",
+						zap.String("appID", task.applicationID),
+						zap.String("taskID", task.taskID),
+						zap.Error(handleErr))
 				}
 			} else {
 				events.GetRecorder().Eventf(task.GetTaskPod().DeepCopy(), nil, v1.EventTypeWarning, "FailedScheduling", "FailedScheduling", err.Error())
